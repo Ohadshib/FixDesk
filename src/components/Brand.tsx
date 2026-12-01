@@ -1,0 +1,1 @@
+export default function Brand({className=''}:{className?:string}){return <span className={'fd-brand '+className} dir="ltr"><img src="/brand.svg" alt="" width="32" height="32"/><span className="fd-wordmark">Fix<span>Desk</span></span></span>}
