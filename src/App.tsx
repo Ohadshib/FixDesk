@@ -19,8 +19,8 @@ export default function App(){
   <div className="hero-assist-inner">
    <div className="hero-copy">
     <div className="hero-kicker"><span className="hero-kicker-dot" aria-hidden="true"/> שירות אישי · לא מוקד</div>
-    <h1 id="home-title">תמיכה במחשב מרחוק.<br/><span>ישירות מאוהד.</span></h1>
-    <p>ספרו לי מה קרה. אני בודק את התקלה בעצמי ושולח הצעת מחיר לאישור לפני שמתחילים.</p>
+    <h1 id="home-title">תמיכה טכנית <span>מרחוק</span></h1>
+    <p>אני אוהד, איש IT. ספרו לי מה קרה, ואבדוק אם אפשר לטפל בזה מרחוק.</p>
     <button className="text-action" onClick={()=>jump('how')}>איך זה עובד <ServiceIcon name="arrow"/></button>
    </div>
    <div className="hero-assist-panel" id="assist"><SmartAssist onContinue={start}/></div>
