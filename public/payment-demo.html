@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>FixDesk | הדגמת תשלום</title>
+<style>
+:root{color-scheme:light;--ink:#142540;--muted:#495b72;--line:#d6e3f3;--blue:#1556ba;--paper:#fff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#edf5ff,#f8fafc 72%);min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,Arial,sans-serif}
+main{max-width:590px;margin:auto;padding:24px 16px 32px}.top,.line{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:21px;font-weight:850;letter-spacing:-.5px;color:var(--blue)}.badge{background:#fff3d5;border:1px solid #f4dba2;color:#67430a;font-size:14px;padding:4px 10px;border-radius:99px}.notice{font-size:14px;color:var(--muted);margin:12px 0 22px}
+ol{padding:0;list-style:none;display:flex;justify-content:space-between;gap:6px;color:var(--muted);font-size:14px;margin:0 0 13px}ol li{border-bottom:2px solid var(--line);flex:1;padding:5px 0;text-align:center}ol li[aria-current=step]{border-color:var(--blue);color:var(--blue);font-weight:750}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,5vw,32px);box-shadow:0 12px 36px #173e6911}h1{font-size:clamp(26px,7vw,34px);line-height:1.15;letter-spacing:-.6px;margin:2px 0 8px}p{margin:8px 0 16px}.lead,.hint{color:var(--muted)}.hint{font-size:14px}.quote{background:#f4f8ff;border:1px solid var(--line);padding:14px;border-radius:14px;margin:16px 0}.amount{font-size:24px;font-weight:800;white-space:nowrap}.role{font-size:14px;font-weight:700;color:var(--blue)}button{min-height:45px;font:inherit;font-weight:700;cursor:pointer;border-radius:12px}button.primary{background:var(--blue);color:white;border:1px solid var(--blue);width:100%;padding:8px 12px}button.ghost{margin-top:8px;background:transparent;border:0;color:var(--blue);padding:6px 8px}button:focus-visible,input:focus-visible{outline:3px solid #236bd5;outline-offset:3px}
+fieldset{border:0;padding:0;margin:16px 0}legend{font-weight:700;margin-bottom:8px}.payment-option{display:flex;align-items:center;gap:9px;padding:9px 12px;min-height:45px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer}.payment-option:has(input:checked){border-color:var(--blue);background:#f4f8ff}input{accent-color:var(--blue)}[hidden]{display:none!important}
+</style></head>
+<body><main>
+<header class="top"><span class="brand" dir="ltr">FixDesk</span><span class="badge">הדגמה בלבד • ללא חיוב</span></header>
+<p class="notice">תרחיש לדוגמה בלבד. לא מזינים פרטי כרטיס ולא נשלחים הודעות או נתונים.</p>
+<ol aria-label="שלבי ההדגמה"><li aria-current="step">1. הצעה</li><li>2. תשלום</li><li>3. אישור</li></ol>
+<section class="card" id="quote"><p class="role">מה שהלקוח רואה</p><h1 tabindex="-1">הצעת המחיר של FixDesk</h1><p class="lead">אוהד בדק את פרטי הפנייה וקבע את המחיר. אישור ההצעה לא מחייב את הלקוח.</p><div class="quote"><div class="line"><strong>תמיכה מרחוק ב־Outlook</strong><bdi class="amount">150 ₪</bdi></div><div class="hint">בדיקת תצוגה והחזרת ההגדרות לתצוגה רגילה</div></div><button type="button" class="primary" id="approve">אישור הצעת המחיר</button></section>
+<section class="card" id="checkout" hidden><p class="role">הדמיה של קישור תשלום</p><h1 tabindex="-1">תשלום ל־FixDesk</h1><p class="lead">זה מה שהלקוח יראה כשהוא יפתח את הקישור שקיבל, למשל בוואטסאפ.</p><div class="quote line"><strong>סכום שסוכם</strong><bdi class="amount">150 ₪</bdi></div>
+<fieldset><legend>אמצעי תשלום להדמיה</legend><label class="payment-option"><input type="radio" name="method" value="אשראי" checked> כרטיס אשראי</label><label class="payment-option"><input type="radio" name="method" value="bit"> <bdi>bit</bdi></label></fieldset>
+<button type="button" class="primary" id="simulate">הדמיית תשלום</button><button type="button" class="ghost" id="back">חזרה להצעת המחיר</button></section>
+<section class="card" id="success" hidden><p class="role">סיום ההדגמה</p><h1 tabindex="-1">התשלום המדומה הושלם</h1><p class="lead">לא בוצע חיוב ולא הופקה קבלה.</p><div class="quote"><div class="line"><strong>סכום מדומה</strong><bdi class="amount">150 ₪</bdi></div><div>אמצעי תשלום: <bdi id="used"></bdi></div></div><p class="hint">בחיבור עתידי לספק, FixDesk יציג ״שולם״ רק אחרי אישור מהספק.</p><button type="button" class="primary" id="reset">התחלה מחדש</button></section>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const panels=['quote','checkout','success'].map(byId);
+const progress=[...document.querySelectorAll('ol li')];
+function show(index){
+  panels.forEach((panel,i)=>{panel.hidden=i!==index});
+  progress.forEach((step,i)=>{if(i===index)step.setAttribute('aria-current','step');else step.removeAttribute('aria-current')});
+  panels[index].querySelector('h1').focus();
+}
+byId('approve').addEventListener('click',()=>show(1));
+byId('back').addEventListener('click',()=>show(0));
+byId('simulate').addEventListener('click',()=>{
+  byId('used').textContent=document.querySelector('input[name="method"]:checked').value;
+  show(2);
+});
+byId('reset').addEventListener('click',()=>{
+  document.querySelector('input[name="method"]').checked=true;
+  byId('used').textContent='';
+  show(0);
+});
+</script></body></html>
